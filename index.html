@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zeyad Eshra Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Zeyad Eshra, Digital Product Manager and Strategist. Product builder across fintech, loyalty, mobility and AI-powered platforms.">
+<meta name="description" content="Zeyad Eshra, Mid-Senior Product Manager and Strategist. Product builder across fintech, loyalty, mobility and AI-powered platforms.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Zeyad Eshra · Product Leader, Builder, Strategist">
 <meta property="og:description" content="Product builder across fintech, loyalty, mobility and AI-powered platforms.">
@@ -192,23 +192,41 @@ a.client-tag:hover{border-color:var(--chrome);transform:translateY(-1px)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
 .tab{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:500 13px var(--body);cursor:pointer}
 .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-2px);border-color:var(--chrome)}
-.card-top{display:flex;gap:12px;align-items:center}
-.card-top .badge{margin-left:auto}
-.card h3{font-size:18px;font-weight:700}
-.card .client{font-size:12.5px;color:var(--ink-3)}
-.cat{font:600 14.5px/1.35 var(--display);}
-.card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.card li{position:relative;padding-left:15px;color:var(--ink-2);font-size:14px}
-.card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--chrome)}
-.foot{margin-top:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--chrome);box-shadow:var(--shadow)}
+.card:focus-within{border-color:var(--chrome)}
+.cover{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:190px;padding:20px 22px 22px;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 92%,#000) 0%,color-mix(in srgb,var(--c) 46%,#000) 100%)}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(120deg,transparent 15%,#000 95%);mask-image:linear-gradient(120deg,transparent 15%,#000 95%)}
+.cover::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);transition:transform .5s}
+.card:hover .cover::after{transform:scale(1.25)}
+.cover-top{display:flex;align-items:center;gap:12px}
+.cover .logo{width:48px;height:48px;border-radius:13px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.cover .badge{margin-left:auto;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cover-stat .num{display:block;font-size:clamp(40px,5vw,60px);line-height:1;color:#fff}
+.cover-stat span{display:block;margin-top:6px;font-size:13px;color:rgba(255,255,255,.84)}
+.card-body{display:flex;flex-direction:column;gap:14px;padding:20px 22px 20px;flex:1}
+.card h3{font-size:22px;font-weight:750;line-height:1.15}
+.card .meta{margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+.cat{font:400 15px/1.5 var(--body);color:var(--ink-2)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini div{background:var(--sunken);border-radius:12px;padding:10px 12px}
+.mini .num{display:block;font-size:19px;margin-bottom:3px}
+.mini span{display:block;font-size:11.5px;line-height:1.3;color:var(--ink-2)}
+.foot{margin-top:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
 .plat{font:500 11.5px var(--body);color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
-.more{margin-left:auto;background:none;border:0;color:var(--accent);font:600 14px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
-.more:hover{text-decoration:underline}
+.more{margin-left:auto;background:none;border:0;color:var(--ink);font:700 14px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 0}
+.more::after{content:"";position:absolute;inset:0;z-index:2}
+.more svg{transition:transform .2s}
+.card:hover .more svg{transform:translateX(4px)}
+@media (min-width:861px){
+  .card.flagship{grid-column:1/-1;flex-direction:row}
+  .card.flagship .cover{flex:0 0 40%;min-height:0}
+  .card.flagship .card-body{padding:26px 28px}
+  .card.flagship h3{font-size:26px}
+  .card.flagship .cat{font-size:16.5px}
+}
 .earlier{margin-top:16px;padding:14px 18px;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink-2);font-size:14px}
 .earlier b{color:var(--ink)}
 
@@ -270,22 +288,58 @@ a.client-tag:hover{border-color:var(--chrome);transform:translateY(-1px)}
 footer{padding-block:28px 44px;color:var(--ink-3);font-size:13px;text-align:center}
 
 /* Case study */
-dialog{border:0;padding:0;background:transparent;width:min(860px,calc(100vw - 24px));max-width:none;margin:auto;color:var(--ink)}
-dialog::backdrop{background:rgba(8,8,10,.55);backdrop-filter:blur(3px)}
-.sheet{background:var(--surface);border-radius:18px;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.sheet-head{position:sticky;top:0;background:var(--surface);display:flex;gap:14px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);z-index:1}
-.sheet-head h2{font-size:22px;font-weight:750}
-.sheet-head .client{font-size:13px;color:var(--ink-3)}
-.sheet-head .icon-btn{margin-left:auto}
-.sheet-body{padding:22px;display:grid;gap:22px}
-.cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.cs-stats div{background:var(--sunken);border-radius:10px;padding:12px 14px}
-.cs-stats .num{font-size:22px;display:block;margin-bottom:4px}
-.cs-stats span{font-size:12px;color:var(--ink-2)}
-.cs-block h4{font:600 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
-.cs-block p,.cs-block li{color:var(--ink-2)}
-.cs-block ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.cs-links{display:flex;gap:8px;flex-wrap:wrap}
+dialog{border:0;padding:0;background:transparent;width:min(1060px,calc(100vw - 24px));max-width:none;margin:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(8,8,10,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet{position:relative;background:var(--bg);border-radius:24px;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.cs-bar{position:sticky;top:0;z-index:6;height:0;display:flex;justify-content:flex-end;padding:14px 14px 0}
+.cs-bar .icon-btn{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.25);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cs-hero{position:relative;isolation:isolate;color:#fff;padding:34px 36px 84px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 92%,#000) 0%,color-mix(in srgb,var(--c) 42%,#000) 100%)}
+.cs-hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(110deg,transparent 10%,#000 100%);mask-image:linear-gradient(110deg,transparent 10%,#000 100%)}
+.cs-hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent)}
+.cs-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font:600 12px var(--wordmark);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.cs-kicker .badge{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);letter-spacing:0;text-transform:none;font:600 11.5px var(--body)}
+.cs-id{display:flex;gap:18px;align-items:center}
+.cs-id .logo{width:68px;height:68px;border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.cs-hero h2{font:600 clamp(28px,4.4vw,46px)/1.05 var(--wordmark);letter-spacing:.01em;text-transform:uppercase}
+.cs-sub{margin-top:8px;color:rgba(255,255,255,.82);font-size:15px;max-width:60ch}
+.cs-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.cs-links .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.cs-links .btn:hover{background:rgba(255,255,255,.24)}
+.cs-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:-52px 28px 0}
+.cs-stats div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.cs-stats .num{font-size:clamp(24px,3vw,32px);display:block;margin-bottom:6px}
+.cs-stats span{font-size:12.5px;line-height:1.35;color:var(--ink-2);display:block}
+.cs-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:40px;padding:38px 36px 10px}
+.cs-nav{position:sticky;top:18px;align-self:start;display:grid;gap:2px}
+.cs-nav a{display:block;padding:9px 14px;border-left:2px solid var(--line);color:var(--ink-3);font:600 13.5px var(--body);text-decoration:none;transition:color .15s,border-color .15s}
+.cs-nav a:hover{color:var(--ink)}
+.cs-nav a.on{color:var(--ink);border-left-color:var(--ink)}
+.cs-nav h5{margin:22px 0 8px 16px;font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.cs-nav ul{list-style:none;margin:0 0 0 16px;padding:0;display:grid;gap:8px}
+.cs-nav li{font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.cs-chap{padding-bottom:40px;scroll-margin-top:14px}
+.cs-chap>.k{display:flex;align-items:center;gap:12px;margin-bottom:16px;font:700 12px var(--wordmark);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.cs-chap>.k::after{content:"";flex:1;height:1px;background:var(--line)}
+.cs-lead{font:500 clamp(18px,2.1vw,23px)/1.55 var(--body);color:var(--ink);max-width:48ch}
+.cs-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.cs-cards li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.cs-cards .n{display:grid;place-items:center;width:28px;height:28px;margin-bottom:12px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px var(--wordmark)}
+.cs-steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.cs-steps li{position:relative;counter-increment:st;padding:0 0 22px 48px;color:var(--ink-2);font-size:15px;line-height:1.6}
+.cs-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--chrome);color:var(--ink);font:700 12px var(--wordmark)}
+.cs-steps li::after{content:"";position:absolute;left:15px;top:36px;bottom:6px;width:1px;background:var(--line)}
+.cs-steps li:last-child{padding-bottom:0}.cs-steps li:last-child::after{display:none}
+.cs-impact{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cs-impact li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:14px;padding:16px 18px;color:var(--ink);font-size:15px;line-height:1.55}
+.cs-impact svg{flex:none;margin-top:3px;color:var(--good)}
+.cs-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 36px 34px;border-top:1px solid var(--line);margin-top:8px}
+.cs-pager button{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
+.cs-pager button:hover{border-color:var(--chrome);transform:translateY(-2px)}
+.cs-pager small{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.cs-pager b{font:700 16px var(--display)}
+.cs-pager .nx{text-align:right;align-items:flex-end}
+@media (max-width:860px){.cs-layout{grid-template-columns:1fr;gap:0;padding:28px 22px 6px}.cs-nav{display:none}.cs-hero{padding:28px 22px 78px}.cs-stats{margin-inline:16px}.cs-pager{padding:18px 22px 28px}}
+@media (max-width:520px){.cs-id .logo{width:54px;height:54px;border-radius:14px}.cs-pager{grid-template-columns:1fr}.cs-pager .nx{text-align:left;align-items:flex-start}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -299,7 +353,7 @@ dialog::backdrop{background:rgba(8,8,10,.55);backdrop-filter:blur(3px)}
 const SITE = {
   name: "Zeyad Eshra",
   tagline: "Product Leader | Builder | Strategist",
-  role: "Digital Product Manager & Strategist · Product Manager II at TrianglZ · MBA Candidate (Strategic Management)",
+  role: "Mid-Senior Product Manager · Product Manager II at TrianglZ · MBA in Strategic Management",
   lead: "I launch and scale digital products end to end for enterprises, startups and government, from discovery and MVP to launch and growth. My work spans mobility, fintech, social commerce and events, with hands-on depth in payments, loyalty, fraud prevention, data analysis and AI-powered features.",
   email: "zeyad.eshra@gmail.com",
   phone: "+20 120 119 3349",
@@ -564,7 +618,7 @@ const SITE = {
     { when: "2017 – 2021",    title: "Co-Founder · Madera / Zodya", text: "Built and digitized a custom wooden products e-commerce brand." }
   ],
   education: [
-    { when: "2025 – Present", title: "MBA (Ongoing) · AASTMT", text: "Major: Strategic Management" },
+    { when: "2025 – Present", title: "MBA in Strategic Management · AASTMT", text: "Major: Strategic Management" },
     { when: "2021 – 2022",    title: "Product Management Accelerator · KnowledgeOfficer", text: "6-month program, mentored by international PMs (Netherlands, Brazil, Dubai)." },
     { when: "2015 – 2020",    title: "Bachelor of Architecture · Alexandria University", text: "Faculty of Fine Arts, Architecture Department" }
   ],
@@ -704,20 +758,16 @@ const SITE = {
 
 <dialog id="cs" aria-labelledby="cs-title">
   <div class="sheet" id="sheet">
-    <div class="sheet-head">
-      <span class="logo" id="cs-logo"></span>
-      <div><h2 id="cs-title"></h2><div class="client" id="cs-client"></div></div>
-      <button class="icon-btn" id="cs-close" aria-label="Close case study">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="sheet-body" id="cs-body"></div>
+    <div class="cs-bar"><button class="icon-btn" id="cs-close" aria-label="Close case study">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button></div>
+    <div id="cs-body"></div>
   </div>
 </dialog>
 
 <script>
 (() => {
-  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+  const $ = s => document.querySelector(s), $$ = (s, r = document) => r.querySelectorAll(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const logo = (src, ini, cls = '') => `<img ${cls ? `class="${cls}" ` : ''}src="${esc(src)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini)}'))">`;
   const ICONS = {
@@ -765,20 +815,24 @@ const SITE = {
     </div>`).join('');
 
   // Work cards
-  $('#projects').innerHTML = SITE.projects.map(p => `
-    <article class="card" data-group="${p.group}">
-      <div class="card-top">
-        <span class="logo" style="--c:${p.color}">${logo(p.logo, p.initials)}</span>
-        <div><h3>${esc(p.name)}</h3><div class="client">${esc(p.client)}</div></div>
-        <span class="badge t-${p.tone}">${esc(p.stage)}</span>
+  const ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  $('#projects').innerHTML = SITE.projects.map((p, i) => `
+    <article class="card${i === 0 ? ' flagship' : ''}" data-group="${p.group}" style="--c:${p.color}">
+      <div class="cover">
+        <div class="cover-top">
+          <span class="logo" style="--c:${p.color}">${logo(p.logo, p.initials)}</span>
+          <span class="badge">${esc(p.stage)}</span>
+        </div>
+        <div class="cover-stat"><b class="num">${esc(p.stats[0].v)}</b><span>${esc(p.stats[0].l)}</span></div>
       </div>
-      <div><div class="cat">${esc(p.category)}</div><div class="client" style="margin-top:2px">${esc(p.period)}</div></div>
-      <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-      <div class="foot">
-        ${p.platforms.map(x => `<span class="plat">${esc(x)}</span>`).join('')}
-        <button class="more" data-open="${p.id}">Case study
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </button>
+      <div class="card-body">
+        <div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.client)} · ${esc(p.period)}</div></div>
+        <p class="cat">${esc(p.category)}</p>
+        <div class="mini">${p.stats.slice(1, 4).map(x => `<div><b class="num">${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join('')}</div>
+        <div class="foot">
+          ${p.platforms.map(x => `<span class="plat">${esc(x)}</span>`).join('')}
+          <button class="more" data-open="${p.id}" aria-label="Open the ${esc(p.name)} case study">Read case study ${ARROW}</button>
+        </div>
       </div>
     </article>`).join('');
   $('#earlier').textContent = SITE.earlier;
@@ -816,20 +870,47 @@ const SITE = {
   const dlg = $('#cs');
   const block = (t, inner) => `<div class="cs-block"><h4>${t}</h4>${inner}</div>`;
   const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const CHAPS = [['problem', 'Problem'], ['approach', 'Approach'], ['execution', 'Execution'], ['impact', 'Impact']];
+  let spy = null;
   function openCase(id){
-    const p = SITE.projects.find(x => x.id === id); if (!p) return;
-    const l = $('#cs-logo'); l.style.setProperty('--c', p.color); l.innerHTML = logo(p.logo, p.initials);
-    $('#cs-title').textContent = p.name;
-    $('#cs-client').textContent = `${p.client} · ${p.period}`;
+    const n = SITE.projects.length, i = SITE.projects.findIndex(x => x.id === id); if (i < 0) return;
+    const p = SITE.projects[i], prev = SITE.projects[(i + n - 1) % n], next = SITE.projects[(i + 1) % n];
+    $('#sheet').style.setProperty('--c', p.color);
+    const chap = (key, label, inner) => `<section class="cs-chap" id="cs-${key}" data-chap="${key}"><div class="k">0${CHAPS.findIndex(c => c[0] === key) + 1} · ${label}</div>${inner}</section>`;
     $('#cs-body').innerHTML = `
+      <header class="cs-hero">
+        <div class="cs-kicker"><span>Case study</span><span class="badge">${esc(p.stage)}</span></div>
+        <div class="cs-id"><span class="logo" style="--c:${p.color}">${logo(p.logo, p.initials)}</span>
+          <div><h2 id="cs-title">${esc(p.name)}</h2><p class="cs-sub">${esc(p.client)} · ${esc(p.period)}</p></div></div>
+        <p class="cs-sub" style="margin-top:16px">${esc(p.category)}</p>
+        ${p.links.length ? `<div class="cs-links">${p.links.map(k => `<a class="btn" href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.label)} ↗</a>`).join('')}</div>` : ''}
+      </header>
       <div class="cs-stats">${p.stats.map(s => `<div><b class="num">${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>
-      ${block('Problem', `<p>${esc(p.cs.problem)}</p>`)}
-      ${block('Approach', list(p.cs.approach))}
-      ${block('Execution', list(p.cs.execution))}
-      ${block('Impact', list(p.cs.impact))}
-      ${p.links.length ? `<div class="cs-links">${p.links.map(k => `<a class="btn btn-line" href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.label)} ↗</a>`).join('')}</div>` : ''}`;
+      <div class="cs-layout">
+        <nav class="cs-nav" aria-label="Case study sections">
+          ${CHAPS.map(([k, l], j) => `<a href="#cs-${k}" data-go="cs-${k}">0${j + 1} · ${l}</a>`).join('')}
+          <h5>Highlights</h5><ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+        </nav>
+        <div>
+          ${chap('problem', 'Problem', `<p class="cs-lead">${esc(p.cs.problem)}</p>`)}
+          ${chap('approach', 'Approach', `<ul class="cs-cards">${p.cs.approach.map((x, j) => `<li><span class="n">${j + 1}</span>${esc(x)}</li>`).join('')}</ul>`)}
+          ${chap('execution', 'Execution', `<ol class="cs-steps">${p.cs.execution.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`)}
+          ${chap('impact', 'Impact', `<ul class="cs-impact">${p.cs.impact.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul>`)}
+        </div>
+      </div>
+      <div class="cs-pager">
+        <button type="button" data-open="${prev.id}"><small>← Previous</small><b>${esc(prev.name)}</b></button>
+        <button type="button" class="nx" data-open="${next.id}"><small>Next →</small><b>${esc(next.name)}</b></button>
+      </div>`;
+    const sheet = $('#sheet');
+    $$('[data-go]', sheet).forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.dataset.go); sheet.scrollTo({ top: t.offsetTop - 14, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
+    if (spy) spy.disconnect();
+    spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) $$('[data-go]', sheet).forEach(a => a.classList.toggle('on', a.dataset.go === 'cs-' + en.target.dataset.chap)); }), { root: sheet, rootMargin: '-15% 0px -70% 0px' });
+    $$('.cs-chap', sheet).forEach(c => spy.observe(c));
+    $$('[data-go]', sheet)[0]?.classList.add('on');
     if (!dlg.open) dlg.showModal();
-    $('#sheet').scrollTop = 0;
+    sheet.scrollTop = 0;
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openCase(b.dataset.open); });
   $('#cs-close').addEventListener('click', () => dlg.close());
