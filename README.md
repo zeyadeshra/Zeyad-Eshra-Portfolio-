@@ -7,7 +7,7 @@ A static, single-page site with no build step. It works on Vercel or GitHub Page
 index.html                     ← the whole site
 favicon.png, apple-touch-icon.png  ← from the ZE brand mark
 assets/Zeyad-Eshra-Resume.pdf  ← the Resume buttons open this file
-assets/logos/                  ← ze-logo.webp (mark on black tile), ze-mark.webp (transparent silver mark), project logos (.webp), ze-lockup.jpg (social preview)
+assets/logos/                  ← ze-logo.webp (mark on black tile), ze-mark.webp (silver mark, dark mode), ze-mark-light.webp (graphite mark, light mode), project logos (.webp), ze-lockup.jpg (social preview)
 ```
 
 ## Updating content
