@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/logos/ze-lockup.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,7 @@
    Design system (from the ZE brand board): Black #000000 · Silver #C0C0C0 · Graphite #2E2E2E, set in Calibri (Carlito as web fallback).
    Dark is the brand default; light mode inverts to graphite on soft white. Status colors (good/warn/info…) are functional only. */
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/montserrat-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format("woff2")}
@@ -123,9 +124,9 @@ section{padding-block:64px}
 .tagline{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font:400 clamp(11px,1.15vw,14px) var(--wordmark);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2);margin:0 0 28px}
 .tagline::before{content:"";height:1px;width:44px;background:var(--ink-3);opacity:.8;flex:none}
 .tagline i{width:1px;height:15px;background:var(--ink-3);opacity:.8;flex:none}
-.name{margin:0 0 22px;font:600 clamp(52px,8.4vw,118px)/.95 var(--wordmark);letter-spacing:.01em;text-transform:uppercase;text-wrap:nowrap}
-.name span{display:block;background:linear-gradient(100deg,var(--s1) 0%,var(--s2) 22%,var(--s1) 44%,var(--s3) 68%,var(--s1) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite alternate}
-.name .l2{animation-delay:-3s}
+.name{margin:0 0 20px;font:500 clamp(30px,4.5vw,66px)/1.05 var(--wordmark);letter-spacing:.035em;white-space:nowrap;text-transform:uppercase;text-wrap:nowrap}
+.name span{display:inline-block;background:linear-gradient(100deg,var(--s1) 0%,var(--s2) 22%,var(--s1) 44%,var(--s3) 68%,var(--s1) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite alternate}
+.name .l1{margin-right:.3em}.name .l2{animation-delay:-3s}
 .role{font:500 clamp(17px,1.7vw,20px)/1.4 var(--display);color:var(--ink);margin:0 0 12px;max-width:34em}
 .lead{color:var(--ink-2);max-width:52ch;margin:0 0 30px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
@@ -146,7 +147,7 @@ section{padding-block:64px}
 .headline div:hover{transform:translateY(-3px);border-color:var(--chrome)}
 .headline .num{font-size:clamp(30px,3.6vw,46px);display:block;margin-bottom:8px}
 .headline span{font-size:14px;color:var(--ink-2);line-height:1.35;display:block}
-@media (max-width:900px){.hero-split{grid-template-columns:1fr;min-height:0;gap:8px}.hero-visual{order:-1;width:min(68vw,330px)}.name{font-size:clamp(54px,17vw,110px)}}
+@media (max-width:900px){.hero-split{grid-template-columns:1fr;min-height:0;gap:8px}.hero-visual{order:-1;width:min(68vw,330px)}.name{font-size:clamp(28px,9.2vw,72px)}}
 @media (max-width:760px){.headline{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.tagline{gap:9px;font-size:9.5px;letter-spacing:.14em}.tagline::before{display:none}.tagline i{height:11px}.hero .btn{padding:12px 16px;font-size:14.5px}}
 
