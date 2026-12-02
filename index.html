@@ -32,7 +32,7 @@
   --black:#000000; --silver:#C0C0C0; --graphite:#2E2E2E;
   --bg:#000000; --surface:#101011; --sunken:#19191A; --line:#2E2E2E;
   --ink:#F2F2F2; --ink-2:#C0C0C0; --ink-3:#8C8C90;
-  --chrome:#C0C0C0; --accent:#C0C0C0; --accent-ink:#000000; --accent-soft:#1B1B1C;
+  --chrome:#C0C0C0; --ring:#C0C0C0; --accent:#C0C0C0; --accent-ink:#000000; --accent-soft:#1B1B1C;
   --good:#6CD197; --good-soft:#12241A; --warn:#F0B25A; --warn-soft:#2A2112;
   --info:#5CC8E3; --info-soft:#102830; --violet:#B39CFF; --violet-soft:#211B36;
   --rose:#F08BB5; --rose-soft:#2E1727;
@@ -48,7 +48,7 @@
 :root[data-theme="light"]{
   --bg:#F4F4F4; --surface:#FFFFFF; --sunken:#EAEAEA; --line:#D6D6D6;
   --ink:#000000; --ink-2:#2E2E2E; --ink-3:#6B6B70;
-  --chrome:#9A9A9F; --accent:#2E2E2E; --accent-ink:#FFFFFF; --accent-soft:#E6E6E6;
+  --chrome:#9A9A9F; --ring:#2E2E2E; --accent:#2E2E2E; --accent-ink:#FFFFFF; --accent-soft:#E6E6E6;
   --good:#23794A; --good-soft:#DFF0E6; --warn:#A35C00; --warn-soft:#F8EBD3;
   --info:#0B6F8C; --info-soft:#DAEEF3; --violet:#6142B8; --violet-soft:#ECE6FA;
   --rose:#A3325F; --rose-soft:#F7E2EB;
@@ -135,15 +135,15 @@ section{padding-block:64px}
 .hero-visual{position:relative;aspect-ratio:1/1;width:min(100%,520px);justify-self:center}
 .stage{position:absolute;inset:0;display:grid;place-items:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 .stage::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--silver) 26%,transparent),transparent 74%);filter:blur(6px)}
-.ring{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--chrome) 34%,transparent)}
+.ring{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--ring) 34%,transparent)}
 .ring.r1{inset:9%}
-.ring.r2{inset:0;border-style:dashed;border-color:color-mix(in srgb,var(--chrome) 26%,transparent);animation:spin 90s linear infinite}
+.ring.r2{inset:0;border-style:dashed;border-color:color-mix(in srgb,var(--ring) 26%,transparent);animation:spin 90s linear infinite}
 .stage .mono{position:relative;width:78%;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
 :root[data-theme="light"] .stage .mono{filter:drop-shadow(0 16px 22px rgba(0,0,0,.22))}
 .orb{position:absolute;width:clamp(42px,12%,62px);aspect-ratio:1;border-radius:18px;background:var(--c,#222);box-shadow:0 0 0 1px var(--line),var(--shadow);overflow:hidden;display:grid;place-items:center;color:#fff;font:800 14px var(--wordmark);animation:floaty 6s ease-in-out infinite}
 .orb img{width:100%;height:100%;object-fit:cover;display:block}
 .o1{top:6%;left:16%;animation-delay:-1s}.o2{top:3%;right:15%;animation-delay:-2.2s}.o3{top:44%;right:-1%;animation-delay:-3.4s}.o4{bottom:7%;right:22%;animation-delay:-4.6s}.o5{bottom:15%;left:5%;animation-delay:-5.4s}
-.ring.r3{inset:-7%;border:1px dotted color-mix(in srgb,var(--chrome) 30%,transparent)}
+.ring.r3{inset:-7%;border:1px dotted color-mix(in srgb,var(--ring) 30%,transparent)}
 .flagring{position:absolute;inset:-7%;pointer-events:none;animation:spin 70s linear infinite}
 .fl{position:absolute;width:clamp(24px,5.6%,32px);aspect-ratio:1;margin:calc(clamp(24px,5.6%,32px)/-2) 0 0 calc(clamp(24px,5.6%,32px)/-2);border-radius:50%;pointer-events:auto;cursor:default;animation:unspin 70s linear infinite;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line),var(--shadow)}
 .fl img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
@@ -363,8 +363,8 @@ const SITE = {
   location: "Alexandria, Egypt · Open to relocation",
   linkedin: "https://www.linkedin.com/in/zeyad-eshra-168519184/",
   resume: "assets/Zeyad-Eshra-Resume.pdf",
-  logo: "assets/logos/ze-mark.svg",            // silver mark, shown in dark mode
-  logoLight: "assets/logos/ze-mark-light.svg", // graphite mark, shown in light mode
+  logo: "assets/logos/ze-mark.webp",            // silver mark, shown in dark mode
+  logoLight: "assets/logos/ze-mark-light.webp", // graphite mark, shown in light mode
 
   // Portfolio-level numbers, shown in the hero
   headline: [
