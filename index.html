@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/logos/ze-lockup.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,7 @@
    Design system (from the ZE brand board): Black #000000 · Silver #C0C0C0 · Graphite #2E2E2E, set in Calibri (Carlito as web fallback).
    Dark is the brand default; light mode inverts to graphite on soft white. Status colors (good/warn/info…) are functional only. */
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/montserrat-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-normal.woff2) format("woff2")}
@@ -119,10 +120,10 @@ section{padding-block:64px}
 .hero-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;align-items:center;min-height:min(600px,calc(100svh - 130px))}
 .hero-copy>*{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}
 .hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.32s}
-.tagline{display:flex;align-items:center;gap:14px;font:400 12px var(--wordmark);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);margin:0 0 22px}
-.tagline::before{content:"";height:1px;width:34px;background:var(--ink-3);opacity:.8;flex:none}
-.tagline i{width:1px;height:13px;background:var(--ink-3);opacity:.8;flex:none}
-.name{margin:0 0 24px;font:800 clamp(56px,9.2vw,128px)/.92 var(--wordmark);letter-spacing:-.015em;text-transform:uppercase;text-wrap:nowrap}
+.tagline{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font:400 clamp(11px,1.15vw,14px) var(--wordmark);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2);margin:0 0 28px}
+.tagline::before{content:"";height:1px;width:44px;background:var(--ink-3);opacity:.8;flex:none}
+.tagline i{width:1px;height:15px;background:var(--ink-3);opacity:.8;flex:none}
+.name{margin:0 0 22px;font:600 clamp(52px,8.4vw,118px)/.95 var(--wordmark);letter-spacing:.01em;text-transform:uppercase;text-wrap:nowrap}
 .name span{display:block;background:linear-gradient(100deg,var(--s1) 0%,var(--s2) 22%,var(--s1) 44%,var(--s3) 68%,var(--s1) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite alternate}
 .name .l2{animation-delay:-3s}
 .role{font:500 clamp(17px,1.7vw,20px)/1.4 var(--display);color:var(--ink);margin:0 0 12px;max-width:34em}
@@ -139,7 +140,7 @@ section{padding-block:64px}
 :root[data-theme="light"] .stage .mono{filter:drop-shadow(0 16px 22px rgba(0,0,0,.22))}
 .orb{position:absolute;width:clamp(42px,12%,62px);aspect-ratio:1;border-radius:18px;background:var(--c,#222);box-shadow:0 0 0 1px var(--line),var(--shadow);overflow:hidden;display:grid;place-items:center;color:#fff;font:800 14px var(--wordmark);animation:floaty 6s ease-in-out infinite}
 .orb img{width:100%;height:100%;object-fit:cover;display:block}
-.o1{top:10%;left:7%;animation-delay:-1s}.o2{top:47%;right:0;animation-delay:-3s}.o3{bottom:9%;left:15%;animation-delay:-5s}
+.o1{top:6%;left:16%;animation-delay:-1s}.o2{top:3%;right:15%;animation-delay:-2.2s}.o3{top:44%;right:-1%;animation-delay:-3.4s}.o4{bottom:7%;right:22%;animation-delay:-4.6s}.o5{bottom:15%;left:5%;animation-delay:-5.4s}
 .headline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
 .headline div{padding:20px 20px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:transform .25s,border-color .25s}
 .headline div:hover{transform:translateY(-3px);border-color:var(--chrome)}
@@ -297,8 +298,8 @@ const SITE = {
   location: "Alexandria, Egypt · Open to relocation",
   linkedin: "https://www.linkedin.com/in/zeyad-eshra-168519184/",
   resume: "assets/Zeyad-Eshra-Resume.pdf",
-  logo: "assets/logos/ze-mark.webp",            // silver mark, shown in dark mode
-  logoLight: "assets/logos/ze-mark-light.webp", // graphite mark, shown in light mode
+  logo: "assets/logos/ze-mark.svg",            // silver mark, shown in dark mode
+  logoLight: "assets/logos/ze-mark-light.svg", // graphite mark, shown in light mode
 
   // Portfolio-level numbers, shown in the hero
   headline: [
@@ -580,8 +581,8 @@ const SITE = {
     <div class="wrap">
       <div class="hero-split">
         <div class="hero-copy">
-          <div class="tagline" id="tagline"></div>
           <h1 class="name" id="name"></h1>
+          <div class="tagline" id="tagline"></div>
           <p class="role" id="role"></p>
           <p class="lead" id="lead"></p>
           <div class="ctas">
@@ -717,7 +718,7 @@ const SITE = {
   $$('[data-mono]').forEach(e => e.innerHTML = logo(SITE.logo, 'ZE', 'm-dark') + logo(SITE.logoLight, 'ZE', 'm-light'));
   $$('[data-resume]').forEach(e => e.href = SITE.resume);
   { const [first, ...rest] = SITE.name.split(' '); $('#name').innerHTML = `<span class="l1">${esc(first)}</span><span class="l2">${esc(rest.join(' '))}</span>`; $('#name').setAttribute('aria-label', SITE.name); }
-  $('#orbs').innerHTML = ['mobil-care','techne','aq-metro'].map((id, i) => { const p = SITE.projects.find(x => x.id === id); return p ? `<span class="orb o${i+1}" style="--c:${p.color}">${logo(p.logo, p.initials)}</span>` : ''; }).join('');
+  $('#orbs').innerHTML = ['mobil-care','techne','aq-metro','enara','finmate'].map((id, i) => { const p = SITE.projects.find(x => x.id === id); return p ? `<span class="orb o${i+1}" style="--c:${p.color}">${logo(p.logo, p.initials)}</span>` : ''; }).join('');
   $('#tagline').innerHTML = SITE.tagline.split('|').map(t => `<span>${esc(t.trim())}</span>`).join('<i></i>');
   $$('[data-tagline-plain]').forEach(e => e.textContent = SITE.tagline);
   $('#role').textContent = SITE.role;

@@ -7,7 +7,7 @@ A static, single-page site with no build step. It works on Vercel or GitHub Page
 index.html                     ← the whole site
 favicon.png, apple-touch-icon.png  ← from the ZE brand mark
 assets/Zeyad-Eshra-Resume.pdf  ← the Resume buttons open this file
-assets/logos/                  ← ze-mark.webp (silver, dark mode), ze-mark-light.webp (graphite, light mode), ze-icon.png, project logos (.webp), ze-lockup.jpg (social preview)
+assets/logos/                  ← ze-mark.svg (silver, dark mode), ze-mark-light.svg (graphite, light mode), ze-icon.png, project logos (.webp), ze-lockup.jpg (social preview)
 assets/fonts/                  ← Montserrat (300–800), used for the bold ZEYAD ESHRA name, headings and numbers
 ```
 
