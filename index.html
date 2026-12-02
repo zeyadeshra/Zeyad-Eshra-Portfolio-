@@ -143,6 +143,12 @@ section{padding-block:64px}
 .orb{position:absolute;width:clamp(42px,12%,62px);aspect-ratio:1;border-radius:18px;background:var(--c,#222);box-shadow:0 0 0 1px var(--line),var(--shadow);overflow:hidden;display:grid;place-items:center;color:#fff;font:800 14px var(--wordmark);animation:floaty 6s ease-in-out infinite}
 .orb img{width:100%;height:100%;object-fit:cover;display:block}
 .o1{top:6%;left:16%;animation-delay:-1s}.o2{top:3%;right:15%;animation-delay:-2.2s}.o3{top:44%;right:-1%;animation-delay:-3.4s}.o4{bottom:7%;right:22%;animation-delay:-4.6s}.o5{bottom:15%;left:5%;animation-delay:-5.4s}
+.flagring{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;width:clamp(24px,5.4%,30px);aspect-ratio:1;margin:calc(clamp(24px,5.4%,30px)/-2) 0 0 calc(clamp(24px,5.4%,30px)/-2);border-radius:50%;pointer-events:auto;cursor:default;animation:floaty 7s ease-in-out infinite;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line),var(--shadow)}
+.fl img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+.fl::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);white-space:nowrap;font:500 11.5px var(--wordmark);letter-spacing:.04em;padding:6px 10px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.fl:hover::after,.fl:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.fl:focus-visible{outline:2px solid var(--chrome);outline-offset:3px}
 .headline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
 .headline div{padding:20px 20px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:transform .25s,border-color .25s}
 .headline div:hover{transform:translateY(-3px);border-color:var(--chrome)}
@@ -150,7 +156,7 @@ section{padding-block:64px}
 .headline span{font-size:14px;color:var(--ink-2);line-height:1.35;display:block}
 @media (max-width:900px){.hero-split{grid-template-columns:1fr;min-height:0;gap:8px}.hero-visual{order:-1;width:min(68vw,330px)}.lockup{font-size:clamp(28px,9.2vw,72px)}}
 @media (max-width:760px){.headline{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.lockup{width:100%;text-align:center}.tagline{font-size:min(10px,2.7vw);letter-spacing:.16em;gap:.6em}.tagline::before,.tagline::after{min-width:.8em}.hero .btn{padding:12px 16px;font-size:14.5px}}
+@media (max-width:640px){.flagring{display:none}.lockup{width:100%;text-align:center}.tagline{font-size:min(10px,2.7vw);letter-spacing:.16em;gap:.6em}.tagline::before,.tagline::after{min-width:.8em}.hero .btn{padding:12px 16px;font-size:14.5px}}
 
 .reach{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding-top:18px}
 .reach-k{display:block;font:600 11.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
@@ -318,6 +324,13 @@ const SITE = {
     { name: "Egypt Ministry of Transportation", note: "Government", url: "https://www.mot.gov.eg/Home" }
   ],
   // flag: "eg" or "uk"; leave it out for no flag
+  // Flags on the outer ring. angle = degrees clockwise from top. Each tip states exactly what the flag claims.
+  orbitFlags: [
+    { code: "gb", tip: "Key market: United Kingdom", angle: 0 },
+    { code: "ae", tip: "Open to relocation: UAE", angle: 66 },
+    { code: "sa", tip: "Open to relocation: Saudi Arabia", angle: 119 },
+    { code: "eg", tip: "Based in Alexandria, Egypt", angle: 190 }
+  ],
   markets: [ { name: "Egypt", flag: "eg" }, { name: "UK", flag: "uk" }, { name: "Gulf" } ],
 
   projects: [
@@ -595,12 +608,13 @@ const SITE = {
             <a class="btn btn-line" id="li" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="stage" id="stage">
+        <div class="hero-visual">
+          <div class="stage" id="stage" aria-hidden="true">
             <span class="ring r2"></span><span class="ring r1"></span>
             <span class="mono" data-mono></span>
           </div>
-          <div id="orbs"></div>
+          <div id="orbs" aria-hidden="true"></div>
+          <div class="flagring" id="flagring"></div>
         </div>
       </div>
       <div class="headline" id="headline"></div>
@@ -723,6 +737,7 @@ const SITE = {
   $$('[data-resume]').forEach(e => e.href = SITE.resume);
   { const [first, ...rest] = SITE.name.split(' '); $('#name').innerHTML = `<span class="l1">${esc(first)}</span><span class="l2">${esc(rest.join(' '))}</span>`; $('#name').setAttribute('aria-label', SITE.name); }
   $('#orbs').innerHTML = ['mobil-care','techne','aq-metro','enara','finmate'].map((id, i) => { const p = SITE.projects.find(x => x.id === id); return p ? `<span class="orb o${i+1}" style="--c:${p.color}">${logo(p.logo, p.initials)}</span>` : ''; }).join('');
+  $('#flagring').innerHTML = SITE.orbitFlags.map((f, i) => { const a = f.angle * Math.PI / 180; return `<span class="fl" tabindex="0" role="img" aria-label="${esc(f.tip)}" data-tip="${esc(f.tip)}" style="left:${(50 + 50 * Math.sin(a)).toFixed(2)}%;top:${(50 - 50 * Math.cos(a)).toFixed(2)}%;animation-delay:${-i * 1.7}s"><img src="assets/flags/${f.code}.svg" alt=""></span>`; }).join('');
   $('#tagline').innerHTML = SITE.tagline.split('|').map(t => `<span>${esc(t.trim())}</span>`).join('<i></i>');
   $$('[data-tagline-plain]').forEach(e => e.textContent = SITE.tagline);
   $('#role').textContent = SITE.role;

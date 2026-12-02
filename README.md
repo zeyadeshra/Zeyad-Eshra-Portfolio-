@@ -24,3 +24,6 @@ Replace `assets/Zeyad-Eshra-Resume.pdf` with a new file that has the same name.
 1. Push this folder to a GitHub repo.
 2. In Vercel, go to Add New → Project, import the repo, set Framework to "Other", leave the build command empty, then click Deploy.
 3. Every push to `main` redeploys the site automatically.
+
+## Credits
+Country flags in assets/flags are from the MIT-licensed flag-icons project (https://github.com/lipis/flag-icons).
