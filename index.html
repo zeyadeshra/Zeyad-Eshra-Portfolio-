@@ -119,8 +119,10 @@ section{padding-block:64px}
 .hero-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx) var(--my),color-mix(in srgb,var(--silver) 15%,transparent),transparent 70%)}
 .hero-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.3;-webkit-mask-image:radial-gradient(75% 70% at 72% 32%,#000,transparent 78%);mask-image:radial-gradient(75% 70% at 72% 32%,#000,transparent 78%)}
 .hero-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;align-items:center;min-height:min(600px,calc(100svh - 130px))}
-.hero-copy>*{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}
-.hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.32s}
+.hero-copy{position:relative;z-index:3}
+.copy{width:max-content;max-width:100%}
+.copy>*{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}
+.copy>:nth-child(2){animation-delay:.08s}.copy>:nth-child(3){animation-delay:.16s}.copy>:nth-child(4){animation-delay:.24s}
 .tagline{display:flex;align-items:center;justify-content:space-between;gap:.8em;width:0;min-width:100%;font:400 .19em/1 var(--wordmark);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
 .tagline::before,.tagline::after{content:"";height:1px;flex:1 1 0;min-width:1.2em;background:var(--ink-3);opacity:.8}
 .tagline i{width:1px;height:1.5em;background:var(--ink-3);opacity:.8;flex:none}
@@ -128,38 +130,41 @@ section{padding-block:64px}
 .name{margin:0 0 .3em;font:500 1em/1.05 var(--wordmark);letter-spacing:.035em;white-space:nowrap;text-transform:uppercase;text-wrap:nowrap}
 .name span{display:inline-block;background:linear-gradient(100deg,var(--s1) 0%,var(--s2) 22%,var(--s1) 44%,var(--s3) 68%,var(--s1) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite alternate}
 .name .l1{margin-right:.3em}.name .l2{animation-delay:-3s}
-.role{font:500 clamp(17px,1.7vw,20px)/1.4 var(--display);color:var(--ink);margin:0 0 12px;max-width:34em}
-.lead{color:var(--ink-2);max-width:52ch;margin:0 0 30px}
+.role,.lead,.ctas{width:0;min-width:100%}
+.role{font:600 clamp(17px,1.7vw,20px)/1.4 var(--display);color:var(--ink);margin:0 0 12px;text-wrap:balance}
+.lead{font:400 clamp(15px,1.25vw,17px)/1.65 var(--body,inherit);color:var(--ink-2);margin:0 0 28px;text-wrap:pretty}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.ctas .btn{flex:1 1 auto;justify-content:center;text-align:center;white-space:nowrap}
 .hero .btn{padding:13px 20px;border-radius:12px;font-size:15px}
 .hero-visual{position:relative;aspect-ratio:1/1;width:min(100%,520px);justify-self:center}
-.stage{position:absolute;inset:0;display:grid;place-items:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.stage{position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;place-items:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 .stage::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--silver) 26%,transparent),transparent 74%);filter:blur(6px)}
 .ring{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--ring) 34%,transparent)}
 .ring.r1{inset:9%}
 .ring.r2{inset:0;border-style:dashed;border-color:color-mix(in srgb,var(--ring) 26%,transparent);animation:spin 90s linear infinite}
 .stage .mono{position:relative;width:78%;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
 :root[data-theme="light"] .stage .mono{filter:drop-shadow(0 16px 22px rgba(0,0,0,.22))}
+#orbs{position:absolute;inset:0;z-index:2;pointer-events:none}
 .orb{position:absolute;width:clamp(42px,12%,62px);aspect-ratio:1;border-radius:18px;background:var(--c,#222);box-shadow:0 0 0 1px var(--line),var(--shadow);overflow:hidden;display:grid;place-items:center;color:#fff;font:800 14px var(--wordmark);animation:floaty 6s ease-in-out infinite}
 .orb img{width:100%;height:100%;object-fit:cover;display:block}
 .o1{top:6%;left:16%;animation-delay:-1s}.o2{top:3%;right:15%;animation-delay:-2.2s}.o3{top:44%;right:-1%;animation-delay:-3.4s}.o4{bottom:7%;right:22%;animation-delay:-4.6s}.o5{bottom:15%;left:5%;animation-delay:-5.4s}
 .ring.r3{inset:-7%;border:1px dotted color-mix(in srgb,var(--ring) 30%,transparent)}
-.flagring{position:absolute;inset:-7%;pointer-events:none;animation:spin 70s linear infinite}
+.flagring{position:absolute;inset:-7%;z-index:0;pointer-events:none;animation:spin 70s linear infinite}
 .fl{position:absolute;width:clamp(24px,5.6%,32px);aspect-ratio:1;margin:calc(clamp(24px,5.6%,32px)/-2) 0 0 calc(clamp(24px,5.6%,32px)/-2);border-radius:50%;pointer-events:auto;cursor:default;animation:unspin 70s linear infinite;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line),var(--shadow)}
 .fl img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
 @keyframes unspin{to{transform:rotate(-360deg)}}
 .hero-visual:has(.fl:hover) .flagring,.hero-visual:has(.fl:hover) .fl,.hero-visual:has(.fl:focus-visible) .flagring,.hero-visual:has(.fl:focus-visible) .fl{animation-play-state:paused}
-.fl::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);white-space:nowrap;font:500 11.5px var(--wordmark);letter-spacing:.04em;padding:6px 10px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-.fl:hover::after,.fl:focus-visible::after{opacity:1;transform:translateX(-50%)}
+#fltip{position:absolute;z-index:6;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font:500 11.5px var(--wordmark);letter-spacing:.04em;padding:6px 10px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .15s}
+#fltip.on{opacity:1}
 .fl:focus-visible{outline:2px solid var(--chrome);outline-offset:3px}
 .headline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
 .headline div{padding:20px 20px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:transform .25s,border-color .25s}
 .headline div:hover{transform:translateY(-3px);border-color:var(--chrome)}
 .headline .num{font-size:clamp(30px,3.6vw,46px);display:block;margin-bottom:8px}
 .headline span{font-size:14px;color:var(--ink-2);line-height:1.35;display:block}
-@media (max-width:900px){.hero-split{grid-template-columns:1fr;min-height:0;gap:8px}.hero-visual{order:-1;width:min(68vw,330px)}.lockup{font-size:clamp(28px,9.2vw,72px)}}
+@media (max-width:900px){.hero-split{grid-template-columns:1fr;min-height:0;gap:8px}.hero-visual{order:-1;width:min(68vw,330px)}.lockup{font-size:clamp(28px,9.2vw,72px)}.copy{margin-inline:auto}.role,.lead{text-align:center}}
 @media (max-width:760px){.headline{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.flagring{display:none}.lockup{width:100%;text-align:center}.tagline{font-size:min(10px,2.7vw);letter-spacing:.16em;gap:.6em}.tagline::before,.tagline::after{min-width:.8em}.hero .btn{padding:12px 16px;font-size:14.5px}}
+@media (max-width:640px){.flagring,#fltip{display:none}.copy{width:100%}.lockup{width:100%;text-align:center}.ctas{flex-direction:column}.tagline{font-size:min(10px,2.7vw);letter-spacing:.16em;gap:.6em}.tagline::before,.tagline::after{min-width:.8em}.hero .btn{padding:12px 16px;font-size:14.5px}}
 
 .reach{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding-top:18px}
 .reach-k{display:block;font:600 11.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
@@ -168,7 +173,7 @@ section{padding-block:64px}
 .client-tag small{font:500 11.5px var(--body);color:var(--ink-3)}
 a.client-tag{text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
 a.client-tag:hover{border-color:var(--chrome);transform:translateY(-1px)}
-.flag{width:22px;height:14px;border-radius:3px;box-shadow:0 0 0 1px var(--line);align-self:center;flex:none}
+.flag{object-fit:cover;width:22px;height:14px;border-radius:3px;box-shadow:0 0 0 1px var(--line);align-self:center;flex:none}
 @media (max-width:760px){.reach{grid-template-columns:1fr}}
 
 /* Impact scoreboard */
@@ -384,11 +389,12 @@ const SITE = {
   // Flags on the outer ring. angle = degrees clockwise from top. Each tip states exactly what the flag claims.
   orbitFlags: [
     { code: "gb", tip: "Key market: United Kingdom", angle: 0 },
-    { code: "ae", tip: "Open to relocation: UAE", angle: 66 },
-    { code: "sa", tip: "Open to relocation: Saudi Arabia", angle: 119 },
-    { code: "eg", tip: "Based in Alexandria, Egypt", angle: 190 }
+    { code: "ae", tip: "Open to relocation: UAE", angle: 72 },
+    { code: "sa", tip: "Open to relocation: Saudi Arabia", angle: 144 },
+    { code: "kw", tip: "Open to relocation: Kuwait", angle: 216 },
+    { code: "eg", tip: "Based in Alexandria, Egypt", angle: 288 }
   ],
-  markets: [ { name: "Egypt", flag: "eg" }, { name: "UK", flag: "uk" }, { name: "Gulf" } ],
+  markets: [ { name: "Egypt", flag: "eg" }, { name: "UK", flag: "uk" }, { name: "Saudi Arabia", flag: "sa" }, { name: "UAE", flag: "ae" }, { name: "Kuwait", flag: "kw" } ],
 
   projects: [
     {
@@ -653,6 +659,7 @@ const SITE = {
     <div class="wrap">
       <div class="hero-split">
         <div class="hero-copy">
+         <div class="copy">
           <div class="lockup">
             <h1 class="name" id="name"></h1>
             <div class="tagline" id="tagline"></div>
@@ -664,14 +671,16 @@ const SITE = {
             <a class="btn btn-line" href="#work">View case studies</a>
             <a class="btn btn-line" id="li" target="_blank" rel="noopener">LinkedIn</a>
           </div>
+         </div>
         </div>
         <div class="hero-visual">
+          <div class="flagring" id="flagring"></div>
           <div class="stage" id="stage" aria-hidden="true">
             <span class="ring r3"></span><span class="ring r2"></span><span class="ring r1"></span>
             <span class="mono" data-mono></span>
           </div>
           <div id="orbs" aria-hidden="true"></div>
-          <div class="flagring" id="flagring"></div>
+          <div id="fltip" role="presentation"></div>
         </div>
       </div>
       <div class="headline" id="headline"></div>
@@ -791,6 +800,10 @@ const SITE = {
   { const [first, ...rest] = SITE.name.split(' '); $('#name').innerHTML = `<span class="l1">${esc(first)}</span><span class="l2">${esc(rest.join(' '))}</span>`; $('#name').setAttribute('aria-label', SITE.name); }
   $('#orbs').innerHTML = ['mobil-care','techne','aq-metro','enara','finmate'].map((id, i) => { const p = SITE.projects.find(x => x.id === id); return p ? `<span class="orb o${i+1}" style="--c:${p.color}">${logo(p.logo, p.initials)}</span>` : ''; }).join('');
   $('#flagring').innerHTML = SITE.orbitFlags.map((f, i) => { const a = f.angle * Math.PI / 180; return `<span class="fl" tabindex="0" role="img" aria-label="${esc(f.tip)}" data-tip="${esc(f.tip)}" style="left:${(50 + 50 * Math.sin(a)).toFixed(2)}%;top:${(50 - 50 * Math.cos(a)).toFixed(2)}%;animation-delay:${-i * 1.7}s"><img src="assets/flags/${f.code}.svg" alt=""></span>`; }).join('');
+  { const hv = $('.hero-visual'), tip = $('#fltip');
+    const show = f => { const r = f.getBoundingClientRect(), h = hv.getBoundingClientRect(); tip.textContent = f.dataset.tip; tip.style.left = (r.left + r.width / 2 - h.left) + 'px'; tip.style.top = (r.top - h.top - 10) + 'px'; tip.classList.add('on'); };
+    const hide = () => tip.classList.remove('on');
+    $$('.fl').forEach(f => { f.addEventListener('mouseenter', () => show(f)); f.addEventListener('mouseleave', hide); f.addEventListener('focus', () => show(f)); f.addEventListener('blur', hide); }); }
   $('#tagline').innerHTML = SITE.tagline.split('|').map(t => `<span>${esc(t.trim())}</span>`).join('<i></i>');
   $$('[data-tagline-plain]').forEach(e => e.textContent = SITE.tagline);
   $('#role').textContent = SITE.role;
@@ -802,6 +815,10 @@ const SITE = {
   const FLAGS = {
     eg: '<svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" fill="#CE1126"/><rect y="2" width="9" height="2" fill="#FFFFFF"/><rect y="4" width="9" height="2" fill="#000000"/><ellipse cx="4.5" cy="3" rx=".55" ry=".75" fill="#C09300"/></svg>',
     uk: '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>'
+    ,
+    sa: '<img class="flag" src="assets/flags/sa-r.svg" alt="" width="22" height="16">',
+    ae: '<img class="flag" src="assets/flags/ae-r.svg" alt="" width="22" height="16">',
+    kw: '<img class="flag" src="assets/flags/kw-r.svg" alt="" width="22" height="16">'
   };
   $('#clients').innerHTML = SITE.clients.map(c => `<a class="client-tag" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}<small>${esc(c.note)} ↗</small></a>`).join('');
   $('#markets').innerHTML = SITE.markets.map(m => `<span class="client-tag">${FLAGS[m.flag] || ''}${esc(m.name)}</span>`).join('');
